@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Advanced Quiz App</title>
+    <style>
+        body {
+            font-family: Arial;
+            background: linear-gradient(to right, #141E30, #243B55);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            color: #333;
+        }
+        .quiz-box {
+            background: #fff;
+            padding: 25px;
+            width: 500px;
+            border-radius: 12px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.5);
+            text-align: center;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            margin: 6px 0;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        #nextBtn { background: #007BFF; color: white; }
+    </style>
+</head>
+<body>
+
+<div class="quiz-box">
+    <h2 id="question"></h2>
+    <div id="options"></div>
+    <p id="feedback"></p>
+    <p id="score">Score: 0</p>
+    <button id="nextBtn" onclick="nextQuestion()">Next</button>
+</div>
+
+<script>
+const questions = [
+    {
+        question: "What will be the output of: console.log(typeof NaN)?",
+        options: ["number", "NaN", "undefined", "object"],
+        answer: 0
+    },
+    {
+        question: "Which of the following is NOT a JavaScript data type?",
+        options: ["Undefined", "Boolean", "Float", "Symbol"],
+        answer: 2
+    },
+    {
+        question: "What does 'this' keyword refer to in JavaScript?",
+        options: ["Current object", "Global object", "Calling object", "All of the above (depends on context)"],
+        answer: 3
+    },
+    {
+        question: "Which method converts JSON string to JavaScript object?",
+        options: ["JSON.parse()", "JSON.stringify()", "JSON.convert()", "JSON.object()"],
+        answer: 0
+    },
+    {
+        question: "Which concept allows a function to access variables from its parent scope?",
+        options: ["Inheritance", "Encapsulation", "Closure", "Polymorphism"],
+        answer: 2
+    }
+];
+
+let index = 0;
+let score = 0;
+
+function loadQuestion() {
+    let q = questions[index];
+    document.getElementById("question").innerText = q.question;
+    document.getElementById("feedback").innerText = "";
+
+    let html = "";
+    q.options.forEach((opt, i) => {
+        html += `<button onclick="checkAnswer(${i})">${opt}</button>`;
+    });
+    document.getElementById("options").innerHTML = html;
+}
+
+function checkAnswer(choice) {
+    if (choice === questions[index].answer) {
+        document.getElementById("feedback").innerText = "Correct!";
+        document.getElementById("feedback").style.color = "green";
+        score++;
+    } else {
+        document.getElementById("feedback").innerText = "Wrong!";
+        document.getElementById("feedback").style.color = "red";
+    }
+    document.getElementById("score").innerText = "Score: " + score;
+}
+
+function nextQuestion() {
+    index++;
+    if (index < questions.length) {
+        loadQuestion();
+    } else {
+        document.querySelector(".quiz-box").innerHTML = `
+            <h2>Quiz Completed!</h2>
+            <p>Your Score: ${score} / ${questions.length}</p>
+            <button onclick="location.reload()">Restart</button>
+        `;
+    }
+}
+
+loadQuestion();
+</script>
+
+</body>
+</html>
